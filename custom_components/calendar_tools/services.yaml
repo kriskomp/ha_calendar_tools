@@ -21,3 +21,8 @@ delete_events:
       example: AWARYJNE
       selector:
         text:
+    exclude_summary_contains:
+      required: false
+      example: AWARYJNE
+      selector:
+        text:

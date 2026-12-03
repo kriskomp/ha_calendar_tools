@@ -23,6 +23,7 @@ SERVICE_SCHEMA = vol.Schema(
         vol.Required("start_date_time"): cv.datetime,
         vol.Required("end_date_time"): cv.datetime,
         vol.Optional("summary_contains"): cv.string,
+        vol.Optional("exclude_summary_contains"): cv.string,
     }
 )
 
@@ -40,9 +41,12 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         start = dt_util.as_local(call.data["start_date_time"])
         end = dt_util.as_local(call.data["end_date_time"])
         needle = (call.data.get("summary_contains") or "").lower()
+        exclude = (call.data.get("exclude_summary_contains") or "").lower()
         deleted = []
         for ev in await entity.async_get_events(hass, start, end):
             if needle and needle not in (ev.summary or "").lower():
+                continue
+            if exclude and exclude in (ev.summary or "").lower():
                 continue
             if not ev.uid or ev.rrule or ev.recurrence_id:
                 _LOGGER.warning("Skipping %s (no uid or recurring)", ev.summary)
