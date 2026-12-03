@@ -1,0 +1,11 @@
+{
+  "domain": "calendar_tools",
+  "name": "Calendar Tools",
+  "codeowners": ["@kriskomp"],
+  "dependencies": ["calendar"],
+  "documentation": "https://github.com/kriskomp/ha_calendar_tools",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/kriskomp/ha_calendar_tools/issues",
+  "version": "2026.12.03.1"
+}

@@ -1,0 +1,23 @@
+delete_events:
+  fields:
+    entity_id:
+      required: true
+      example: calendar.rozladowanie_magazynu
+      selector:
+        entity:
+          domain: calendar
+    start_date_time:
+      required: true
+      example: "2026-12-03 14:00:00"
+      selector:
+        datetime:
+    end_date_time:
+      required: true
+      example: "2026-12-03 14:01:00"
+      selector:
+        datetime:
+    summary_contains:
+      required: false
+      example: AWARYJNE
+      selector:
+        text:
