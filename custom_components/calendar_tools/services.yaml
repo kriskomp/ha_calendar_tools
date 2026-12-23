@@ -1,28 +1,172 @@
+# Names and descriptions repeat translations/en.json: the API (e.g. MCP servers) returns only the ones from this file.
+get_events:
+  name: "Get events with uid"
+  description: "Returns the events overlapping a time window, like calendar.get_events, plus the uid needed by update_event and delete_event."
+  target:
+    entity:
+      domain: calendar
+  fields:
+    start_date_time:
+      name: "Window start"
+      description: "Start of the time window; now when left out."
+      required: false
+      example: "2026-12-03 14:00:00"
+      selector:
+        datetime:
+    end_date_time:
+      name: "Window end"
+      description: "End of the time window. Give this or the duration."
+      required: false
+      example: "2026-12-03 18:00:00"
+      selector:
+        datetime:
+    duration:
+      name: "Duration"
+      description: "Length of the window, instead of its end."
+      required: false
+      selector:
+        duration:
+update_event:
+  name: "Update event"
+  description: "Changes one existing event found by its uid (time, title, description, location), the same way as the calendar panel. Does not delete or recreate it."
+  target:
+    entity:
+      domain: calendar
+      supported_features:
+        - calendar.CalendarEntityFeature.UPDATE_EVENT
+  fields:
+    uid:
+      name: "Event uid"
+      description: "From calendar_tools.get_events or, in a calendar trigger, trigger.calendar_event.uid."
+      required: true
+      selector:
+        text:
+    summary:
+      name: "Title"
+      description: "Title of the event after the update."
+      required: true
+      example: "Team meeting"
+      selector:
+        text:
+    start_date_time:
+      name: "Start"
+      description: "New start (local time). Use together with the end time."
+      required: false
+      example: "2026-12-03 14:15:00"
+      selector:
+        datetime:
+    end_date_time:
+      name: "End"
+      description: "New end (local time), later than the start."
+      required: false
+      example: "2026-12-03 18:00:00"
+      selector:
+        datetime:
+    start_date:
+      name: "Start date"
+      description: "For all-day events, instead of start and end time."
+      required: false
+      example: "2026-12-03"
+      selector:
+        date:
+    end_date:
+      name: "End date"
+      description: "For all-day events; the end day is not included."
+      required: false
+      example: "2026-12-04"
+      selector:
+        date:
+    description:
+      name: "Description"
+      description: "Pass the current one to keep it; when left out, the result depends on the calendar integration."
+      required: false
+      selector:
+        text:
+          multiline: true
+    location:
+      name: "Location"
+      description: "Pass the current one to keep it; when left out, the result depends on the calendar integration."
+      required: false
+      selector:
+        text:
+    recurrence_id:
+      name: "Recurrence id"
+      description: "Only for recurring events: which occurrence. Without it the whole series is affected."
+      required: false
+      selector:
+        text:
+    recurrence_range:
+      name: "Recurrence range"
+      description: "THISANDFUTURE: this and all later occurrences."
+      required: false
+      selector:
+        select:
+          options: ["THISANDFUTURE"]
+delete_event:
+  name: "Delete event"
+  description: "Deletes one event found by its uid, the same way as the calendar panel."
+  target:
+    entity:
+      domain: calendar
+      supported_features:
+        - calendar.CalendarEntityFeature.DELETE_EVENT
+  fields:
+    uid:
+      name: "Event uid"
+      description: "From calendar_tools.get_events or, in a calendar trigger, trigger.calendar_event.uid."
+      required: true
+      selector:
+        text:
+    recurrence_id:
+      name: "Recurrence id"
+      description: "Only for recurring events: which occurrence. Without it the whole series is affected."
+      required: false
+      selector:
+        text:
+    recurrence_range:
+      name: "Recurrence range"
+      description: "THISANDFUTURE: this and all later occurrences."
+      required: false
+      selector:
+        select:
+          options: ["THISANDFUTURE"]
 delete_events:
+  name: "Delete events in a time window"
+  description: "Deletes all events overlapping a time window, without knowing their uid. Recurring events are skipped. Can return the lists deleted, skipped and failed."
   fields:
     entity_id:
+      name: "Calendar"
+      description: "Calendar entity."
       required: true
-      example: calendar.rozladowanie_magazynu
+      example: "calendar.work"
       selector:
         entity:
-          domain: calendar
+          domain: "calendar"
     start_date_time:
+      name: "Window start"
+      description: "Events overlapping the window are deleted whole, also when they started earlier."
       required: true
       example: "2026-12-03 14:00:00"
       selector:
         datetime:
     end_date_time:
+      name: "Window end"
+      description: "Must be later than the start. An event that starts exactly here is kept."
       required: true
       example: "2026-12-03 14:01:00"
       selector:
         datetime:
     summary_contains:
+      name: "Title contains"
+      description: "Only events whose title contains this text (case ignored)."
       required: false
-      example: AWARYJNE
+      example: "meeting"
       selector:
         text:
     exclude_summary_contains:
+      name: "Title does not contain"
+      description: "Keep events whose title contains this text (case ignored)."
       required: false
-      example: AWARYJNE
+      example: "private"
       selector:
         text:
