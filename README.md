@@ -17,7 +17,7 @@ The calendar must support updating/deleting events (Local calendar does; many cl
 
 1. Install, then restart Home Assistant:
 
-   [![Open in the Marketplace (HACS)](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=kriskomp&repository=ha_calendar_tools&category=integration)
+   [![Open in the Marketplace (HACS)](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=kriskomp&repository=ha_calendar_tools&category=integration)
 
 2. Add the integration (nothing to configure):
 
