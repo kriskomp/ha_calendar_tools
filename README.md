@@ -15,7 +15,17 @@ The calendar must support updating/deleting events (Local calendar does; many cl
 
 ## Setup
 
-Install with HACS (custom repository, type *Integration*), restart, then Settings → Devices & services → Add integration → *Calendar Tools*. There is nothing to configure. The old `calendar_tools:` line in `configuration.yaml` is imported automatically; remove it afterwards (a repair issue reminds you). Disabling or removing the integration stops the actions.
+1. Install, then restart Home Assistant:
+
+   [![Open in the Marketplace (HACS)](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=kriskomp&repository=ha_calendar_tools&category=integration)
+
+2. Add the integration (nothing to configure):
+
+   [![Add integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=calendar_tools)
+
+By hand: add `kriskomp/ha_calendar_tools` as a custom repository (type *Integration*), then Settings → Devices & services → Add integration → *Calendar Tools*.
+
+The old `calendar_tools:` line in `configuration.yaml` is imported automatically; remove it afterwards (a repair issue reminds you). Disabling or removing the integration stops the actions.
 
 ## Examples
 

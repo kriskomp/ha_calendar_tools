@@ -5,6 +5,7 @@
 - Setup in the GUI (one entry, nothing to configure). The `calendar_tools:` line in `configuration.yaml` is imported; a repair issue reminds to remove it. The actions work only while the integration is enabled.
 - `delete_events`: the response also has `uid`, `location` and the lists `skipped` and `failed`; one failed deletion no longer hides what was already deleted; a window whose end is not later than its start is now an error. Existing calls work unchanged.
 - Names, descriptions and errors in English and Polish; English ones also in `services.yaml`, so API clients such as MCP servers see them.
+- README: buttons to install and to add the integration.
 - Tests against the real Local calendar in CI.
 
 ## 2026.12.03.2
