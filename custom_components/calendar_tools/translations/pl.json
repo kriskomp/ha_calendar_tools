@@ -1,0 +1,155 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Calendar Tools",
+        "description": "Dodaje akcje do odczytu wydarzeń z uid, ich zmiany i usuwania. Nie ma nic do ustawienia."
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Calendar Tools nie jest dodane albo jest wyłączone. Dodaj lub włącz je w Ustawienia > Urządzenia i usługi."
+    },
+    "not_found": {
+      "message": "Nie znaleziono kalendarza {entity_id}."
+    },
+    "not_supported": {
+      "message": "Kalendarz {entity_id} nie obsługuje tej akcji."
+    },
+    "one_calendar": {
+      "message": "Wybierz dokładnie jeden kalendarz."
+    },
+    "bad_window": {
+      "message": "Koniec okna ({end}) musi być późniejszy niż początek ({start})."
+    },
+    "no_end": {
+      "message": "Podaj koniec okna albo czas trwania."
+    },
+    "dates_or_datetimes": {
+      "message": "Podaj albo godziny początku i końca, albo daty początku i końca."
+    },
+    "invalid_event": {
+      "message": "Nieprawidłowe wydarzenie: {error}"
+    },
+    "delete_failed": {
+      "message": "Nieskasowane wydarzenia: {count}. Szczegóły w logu."
+    }
+  },
+  "issues": {
+    "yaml_line": {
+      "title": "Usuń calendar_tools z configuration.yaml",
+      "description": "Calendar Tools dodaje się teraz w interfejsie, a Twoja konfiguracja została zaimportowana. Usuń linię `calendar_tools:` z `configuration.yaml` i uruchom ponownie Home Assistant."
+    }
+  },
+  "services": {
+    "get_events": {
+      "name": "Pobierz wydarzenia z uid",
+      "description": "Zwraca wydarzenia zachodzące na okno czasu, jak calendar.get_events, i dodatkowo uid potrzebny do update_event i delete_event.",
+      "fields": {
+        "start_date_time": {
+          "name": "Początek okna",
+          "description": "Początek okna czasu; po pominięciu teraz."
+        },
+        "end_date_time": {
+          "name": "Koniec okna",
+          "description": "Koniec okna czasu. Podaj to albo czas trwania."
+        },
+        "duration": {
+          "name": "Czas trwania",
+          "description": "Długość okna, zamiast jego końca."
+        }
+      }
+    },
+    "update_event": {
+      "name": "Zmień wydarzenie",
+      "description": "Zmienia jedno istniejące wydarzenie wskazane przez uid (czas, tytuł, opis, lokalizację), tak samo jak panel Kalendarz. Nie kasuje go i nie tworzy od nowa.",
+      "fields": {
+        "uid": {
+          "name": "Uid wydarzenia",
+          "description": "Z calendar_tools.get_events albo, przy wyzwalaczu kalendarza, z trigger.calendar_event.uid."
+        },
+        "summary": {
+          "name": "Tytuł",
+          "description": "Tytuł wydarzenia po zmianie."
+        },
+        "start_date_time": {
+          "name": "Początek",
+          "description": "Nowy początek (czas lokalny). Podaj razem z końcem."
+        },
+        "end_date_time": {
+          "name": "Koniec",
+          "description": "Nowy koniec (czas lokalny), późniejszy niż początek."
+        },
+        "start_date": {
+          "name": "Data początku",
+          "description": "Dla wydarzeń całodniowych, zamiast godzin początku i końca."
+        },
+        "end_date": {
+          "name": "Data końca",
+          "description": "Dla wydarzeń całodniowych; dzień końca nie wchodzi do wydarzenia."
+        },
+        "description": {
+          "name": "Opis",
+          "description": "Podaj obecny, aby go zachować; po pominięciu wynik zależy od integracji kalendarza."
+        },
+        "location": {
+          "name": "Lokalizacja",
+          "description": "Podaj obecną, aby ją zachować; po pominięciu wynik zależy od integracji kalendarza."
+        },
+        "recurrence_id": {
+          "name": "Id wystąpienia",
+          "description": "Tylko dla wydarzeń cyklicznych: które wystąpienie. Bez niego akcja dotyczy całej serii."
+        },
+        "recurrence_range": {
+          "name": "Zakres wystąpień",
+          "description": "THISANDFUTURE: to i wszystkie późniejsze wystąpienia."
+        }
+      }
+    },
+    "delete_event": {
+      "name": "Usuń wydarzenie",
+      "description": "Kasuje jedno wydarzenie wskazane przez uid, tak samo jak panel Kalendarz.",
+      "fields": {
+        "uid": {
+          "name": "Uid wydarzenia",
+          "description": "Z calendar_tools.get_events albo, przy wyzwalaczu kalendarza, z trigger.calendar_event.uid."
+        },
+        "recurrence_id": {
+          "name": "Id wystąpienia",
+          "description": "Tylko dla wydarzeń cyklicznych: które wystąpienie. Bez niego akcja dotyczy całej serii."
+        },
+        "recurrence_range": {
+          "name": "Zakres wystąpień",
+          "description": "THISANDFUTURE: to i wszystkie późniejsze wystąpienia."
+        }
+      }
+    },
+    "delete_events": {
+      "name": "Usuń wydarzenia z okna czasu",
+      "description": "Kasuje wszystkie wydarzenia zachodzące na okno czasu, bez znajomości ich uid. Cykliczne są pomijane. Może zwrócić listy deleted, skipped i failed.",
+      "fields": {
+        "entity_id": {
+          "name": "Kalendarz",
+          "description": "Encja kalendarza."
+        },
+        "start_date_time": {
+          "name": "Początek okna",
+          "description": "Wydarzenia zachodzące na okno są kasowane w całości, także te rozpoczęte wcześniej."
+        },
+        "end_date_time": {
+          "name": "Koniec okna",
+          "description": "Musi być późniejszy niż początek. Wydarzenie zaczynające się dokładnie tu zostaje."
+        },
+        "summary_contains": {
+          "name": "Tytuł zawiera",
+          "description": "Tylko wydarzenia, których tytuł zawiera ten tekst (bez rozróżniania wielkości liter)."
+        },
+        "exclude_summary_contains": {
+          "name": "Tytuł nie zawiera",
+          "description": "Zostaw wydarzenia, których tytuł zawiera ten tekst (bez rozróżniania wielkości liter)."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Calendar Tools",
+        "description": "Adds actions to read events with their uid, update and delete them. Nothing to configure."
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Calendar Tools is not set up or is disabled. Add or enable it in Settings > Devices & services."
+    },
+    "not_found": {
+      "message": "Calendar {entity_id} not found."
+    },
+    "not_supported": {
+      "message": "Calendar {entity_id} does not support this action."
+    },
+    "one_calendar": {
+      "message": "Select exactly one calendar."
+    },
+    "bad_window": {
+      "message": "The end of the window ({end}) must be later than its start ({start})."
+    },
+    "no_end": {
+      "message": "Give the end of the window or its duration."
+    },
+    "dates_or_datetimes": {
+      "message": "Give either start and end time or start and end date."
+    },
+    "invalid_event": {
+      "message": "Invalid event: {error}"
+    },
+    "delete_failed": {
+      "message": "Events not deleted: {count}. See the log."
+    }
+  },
+  "issues": {
+    "yaml_line": {
+      "title": "Remove calendar_tools from configuration.yaml",
+      "description": "Calendar Tools is now set up in the user interface and your setup has been imported. Remove the `calendar_tools:` line from `configuration.yaml` and restart Home Assistant."
+    }
+  },
+  "services": {
+    "get_events": {
+      "name": "Get events with uid",
+      "description": "Returns the events overlapping a time window, like calendar.get_events, plus the uid needed by update_event and delete_event.",
+      "fields": {
+        "start_date_time": {
+          "name": "Window start",
+          "description": "Start of the time window; now when left out."
+        },
+        "end_date_time": {
+          "name": "Window end",
+          "description": "End of the time window. Give this or the duration."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Length of the window, instead of its end."
+        }
+      }
+    },
+    "update_event": {
+      "name": "Update event",
+      "description": "Changes one existing event found by its uid (time, title, description, location), the same way as the calendar panel. Does not delete or recreate it.",
+      "fields": {
+        "uid": {
+          "name": "Event uid",
+          "description": "From calendar_tools.get_events or, in a calendar trigger, trigger.calendar_event.uid."
+        },
+        "summary": {
+          "name": "Title",
+          "description": "Title of the event after the update."
+        },
+        "start_date_time": {
+          "name": "Start",
+          "description": "New start (local time). Use together with the end time."
+        },
+        "end_date_time": {
+          "name": "End",
+          "description": "New end (local time), later than the start."
+        },
+        "start_date": {
+          "name": "Start date",
+          "description": "For all-day events, instead of start and end time."
+        },
+        "end_date": {
+          "name": "End date",
+          "description": "For all-day events; the end day is not included."
+        },
+        "description": {
+          "name": "Description",
+          "description": "Pass the current one to keep it; when left out, the result depends on the calendar integration."
+        },
+        "location": {
+          "name": "Location",
+          "description": "Pass the current one to keep it; when left out, the result depends on the calendar integration."
+        },
+        "recurrence_id": {
+          "name": "Recurrence id",
+          "description": "Only for recurring events: which occurrence. Without it the whole series is affected."
+        },
+        "recurrence_range": {
+          "name": "Recurrence range",
+          "description": "THISANDFUTURE: this and all later occurrences."
+        }
+      }
+    },
+    "delete_event": {
+      "name": "Delete event",
+      "description": "Deletes one event found by its uid, the same way as the calendar panel.",
+      "fields": {
+        "uid": {
+          "name": "Event uid",
+          "description": "From calendar_tools.get_events or, in a calendar trigger, trigger.calendar_event.uid."
+        },
+        "recurrence_id": {
+          "name": "Recurrence id",
+          "description": "Only for recurring events: which occurrence. Without it the whole series is affected."
+        },
+        "recurrence_range": {
+          "name": "Recurrence range",
+          "description": "THISANDFUTURE: this and all later occurrences."
+        }
+      }
+    },
+    "delete_events": {
+      "name": "Delete events in a time window",
+      "description": "Deletes all events overlapping a time window, without knowing their uid. Recurring events are skipped. Can return the lists deleted, skipped and failed.",
+      "fields": {
+        "entity_id": {
+          "name": "Calendar",
+          "description": "Calendar entity."
+        },
+        "start_date_time": {
+          "name": "Window start",
+          "description": "Events overlapping the window are deleted whole, also when they started earlier."
+        },
+        "end_date_time": {
+          "name": "Window end",
+          "description": "Must be later than the start. An event that starts exactly here is kept."
+        },
+        "summary_contains": {
+          "name": "Title contains",
+          "description": "Only events whose title contains this text (case ignored)."
+        },
+        "exclude_summary_contains": {
+          "name": "Title does not contain",
+          "description": "Keep events whose title contains this text (case ignored)."
+        }
+      }
+    }
+  }
+}
