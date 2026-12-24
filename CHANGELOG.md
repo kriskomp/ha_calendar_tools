@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.24.2
+- README: why the integration exists, which action to use, comparison with Spook, note on calendar triggers reading events ahead.
+- Manifest: category *Calendars & to-dos* for the Marketplace. No changes in the actions.
+
 ## 2026.12.24.1
 - New actions `update_event`, `delete_event` (by `uid`, same calendar methods as the calendar panel) and `get_events` (like `calendar.get_events`, plus `uid`).
 - Setup in the GUI (one entry, nothing to configure). The `calendar_tools:` line in `configuration.yaml` is imported; a repair issue reminds to remove it. The actions work only while the integration is enabled.
